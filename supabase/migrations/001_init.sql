@@ -325,3 +325,17 @@ create policy "Users can delete own label images from storage"
     bucket_id = 'label-images'
     and (storage.foldername(name))[1] = auth.uid()::text
   );
+
+-- 5. Table & Sequence Grants for Authenticated Users (required alongside RLS)
+
+grant usage on schema public to anon, authenticated;
+
+grant select, insert, update, delete on
+  public.inspections,
+  public.label_images,
+  public.extracted_declarations,
+  public.reviewed_declarations,
+  public.screening_results
+to authenticated;
+
+grant usage, select on all sequences in schema public to authenticated;
